@@ -122,7 +122,7 @@ export function Navbar({
         {/* Floating Spotlight Dock */}
         <nav
           aria-label="Primary navigation"
-          className="relative overflow-hidden rounded-[20px] border border-slate-300/80 dark:border-white/[0.08] bg-white/90 dark:bg-[#0c0d10]/92 shadow-[0_14px_38px_rgba(0,0,0,0.22)] dark:shadow-[0_18px_46px_rgba(0,0,0,0.75)] backdrop-blur-xl"
+          className="relative overflow-hidden rounded-[20px] border border-slate-300/45 dark:border-white/[0.12] bg-transparent shadow-[0_10px_32px_rgba(0,0,0,0.12)] dark:shadow-[0_14px_40px_rgba(0,0,0,0.45)] backdrop-blur-md"
         >
           {/* Sliding Top Lamp + Downward Spotlight Cone */}
           <div
@@ -215,7 +215,7 @@ export function Navbar({
           <div
             role="menu"
             aria-label="Site controls and quick actions"
-            className="absolute right-0 mt-3 w-64 rounded-2xl border border-slate-200/90 dark:border-white/[0.1] bg-white/95 dark:bg-[#0d0e12]/95 p-3 shadow-2xl backdrop-blur-xl"
+            className="absolute right-0 mt-3 w-64 rounded-2xl border border-slate-200/60 dark:border-white/[0.12] bg-white/75 dark:bg-black/55 p-3 shadow-2xl backdrop-blur-xl"
           >
             <div className="border-b border-slate-200 dark:border-white/[0.08] px-2 pb-2.5">
               <p className="text-xs font-semibold text-slate-950 dark:text-white">
