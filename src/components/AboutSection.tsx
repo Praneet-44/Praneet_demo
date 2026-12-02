@@ -1,6 +1,7 @@
 import { GraduationCap, Languages, Sparkles, UserCheck } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 import { useRevealOnScroll } from '../hooks/useRevealOnScroll';
+import { ShinyText } from './ShinyText';
 
 export function AboutSection() {
   const { ref, revealClass } = useRevealOnScroll<HTMLElement>();
@@ -16,8 +17,8 @@ export function AboutSection() {
           <span className="font-mono text-xs font-semibold uppercase tracking-widest text-cyan-700 dark:text-cyan-300">
             01 // About Me
           </span>
-          <h2 className="mt-2 text-3xl font-bold text-slate-950 dark:text-white dark:drop-shadow-[0_2px_14px_rgba(34,211,238,0.16)] sm:text-4xl">
-            Engineering Mindset & Background
+          <h2 className="mt-2 text-3xl font-bold tracking-[-0.03em] sm:text-4xl">
+            <ShinyText durationSeconds={3.4}>Engineering Mindset &amp; Background</ShinyText>
           </h2>
         </div>
         <p className="max-w-md text-sm text-slate-700 dark:text-slate-200">

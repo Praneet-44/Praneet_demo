@@ -1,6 +1,7 @@
 import { Award, BookOpen, Briefcase, Calendar, CheckCircle2, FileText } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 import { useRevealOnScroll } from '../hooks/useRevealOnScroll';
+import { ShinyText } from './ShinyText';
 
 export function ExperienceSection() {
   const { ref, revealClass } = useRevealOnScroll<HTMLElement>();
@@ -16,8 +17,8 @@ export function ExperienceSection() {
           <span className="font-mono text-xs font-semibold uppercase tracking-widest text-cyan-700 dark:text-cyan-300">
             04 // Experience, Research & Credentials
           </span>
-          <h2 className="mt-2 text-3xl font-bold text-slate-950 dark:text-white dark:drop-shadow-[0_2px_14px_rgba(34,211,238,0.16)] sm:text-4xl">
-            Internship, Publications & Certifications
+          <h2 className="mt-2 text-3xl font-bold tracking-[-0.03em] sm:text-4xl">
+            <ShinyText durationSeconds={3.6}>Internship, Publications &amp; Certifications</ShinyText>
           </h2>
         </div>
 

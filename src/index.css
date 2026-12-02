@@ -76,6 +76,132 @@
   background-size: 48px 48px;
 }
 
+/* Nearly invisible technical grid faded toward outer edges */
+.bg-tech-grid-fade {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(ellipse 74% 68% at 50% 50%, #000 18%, transparent 82%);
+  mask-image: radial-gradient(ellipse 74% 68% at 50% 50%, #000 18%, transparent 82%);
+}
+
+/* Endless zero-pause linear conveyor-belt shine */
+@keyframes shiny-conveyor {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: 0% 0;
+  }
+}
+
+@keyframes shiny-dot-pulse {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.16);
+  }
+}
+
+.shiny-dot-pulse {
+  animation: shiny-dot-pulse 2.2s ease-in-out infinite;
+}
+
+.shiny-text-overlay {
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  background-size: 200% 100%;
+  background-repeat: repeat-x;
+  background-image: linear-gradient(
+    110deg,
+    transparent 0%,
+    transparent 9%,
+    rgba(34, 197, 94, 0.16) 16%,
+    rgba(34, 197, 94, 0.5) 21%,
+    rgba(74, 222, 128, 0.9) 23.5%,
+    #ffffff 25%,
+    rgba(74, 222, 128, 0.9) 26.5%,
+    rgba(34, 197, 94, 0.5) 29%,
+    rgba(34, 197, 94, 0.16) 34%,
+    transparent 41%,
+    transparent 59%,
+    rgba(34, 197, 94, 0.16) 66%,
+    rgba(34, 197, 94, 0.5) 71%,
+    rgba(74, 222, 128, 0.9) 73.5%,
+    #ffffff 75%,
+    rgba(74, 222, 128, 0.9) 76.5%,
+    rgba(34, 197, 94, 0.5) 79%,
+    rgba(34, 197, 94, 0.16) 84%,
+    transparent 91%,
+    transparent 100%
+  );
+  animation: shiny-conveyor var(--shiny-duration, 3s) linear infinite;
+  filter: drop-shadow(0 0 12px rgba(74, 222, 128, 0.28));
+  will-change: background-position;
+}
+
+.shiny-pill-overlay {
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  background-size: 200% 100%;
+  background-repeat: repeat-x;
+  background-image: linear-gradient(
+    110deg,
+    transparent 0%,
+    transparent 15%,
+    rgba(34, 197, 94, 0.22) 20%,
+    rgba(74, 222, 128, 0.85) 23.5%,
+    #ffffff 25%,
+    rgba(74, 222, 128, 0.85) 26.5%,
+    rgba(34, 197, 94, 0.22) 30%,
+    transparent 35%,
+    transparent 65%,
+    rgba(34, 197, 94, 0.22) 70%,
+    rgba(74, 222, 128, 0.85) 73.5%,
+    #ffffff 75%,
+    rgba(74, 222, 128, 0.85) 76.5%,
+    rgba(34, 197, 94, 0.22) 80%,
+    transparent 85%,
+    transparent 100%
+  );
+  animation: shiny-conveyor var(--shiny-pill-duration, 2s) linear infinite;
+  will-change: background-position;
+}
+
+:root:not(.dark) .shiny-text-overlay {
+  background-image: linear-gradient(
+    110deg,
+    transparent 0%,
+    transparent 9%,
+    rgba(5, 150, 105, 0.16) 16%,
+    rgba(16, 185, 129, 0.52) 21%,
+    rgba(6, 182, 212, 0.88) 23.5%,
+    #ffffff 25%,
+    rgba(6, 182, 212, 0.88) 26.5%,
+    rgba(16, 185, 129, 0.52) 29%,
+    rgba(5, 150, 105, 0.16) 34%,
+    transparent 41%,
+    transparent 59%,
+    rgba(5, 150, 105, 0.16) 66%,
+    rgba(16, 185, 129, 0.52) 71%,
+    rgba(6, 182, 212, 0.88) 73.5%,
+    #ffffff 75%,
+    rgba(6, 182, 212, 0.88) 76.5%,
+    rgba(16, 185, 129, 0.52) 79%,
+    rgba(5, 150, 105, 0.16) 84%,
+    transparent 91%,
+    transparent 100%
+  );
+  filter: none;
+}
+
 /* Scroll reveal animation classes */
 .reveal-hidden {
   opacity: 0;

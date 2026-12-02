@@ -3,6 +3,7 @@ import type { ProjectItem } from './data/portfolioData';
 import { useTheme } from './hooks/useTheme';
 import { CustomCursor } from './components/CustomCursor';
 import { LetterGlitch, isCardQueryActive } from './components/LetterGlitch';
+import { LightInMotionStage, isShinyQueryActive } from './components/ShinyText';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { AboutSection } from './components/AboutSection';
@@ -21,6 +22,10 @@ export function App() {
   const [glitchBgEnabled, setGlitchBgEnabled] = useState(true);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const terminalInputRef = useRef<HTMLInputElement | null>(null);
+
+  if (isShinyQueryActive()) {
+    return <LightInMotionStage />;
+  }
 
   if (isCardQueryActive()) {
     return (

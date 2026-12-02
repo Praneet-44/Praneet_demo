@@ -1,5 +1,6 @@
 import { ArrowRight, Download, Github, Mail, Sparkles, Terminal } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
+import { ShinyPill, ShinyText } from './ShinyText';
 
 interface HeroSectionProps {
   onFocusTerminal: () => void;
@@ -17,21 +18,21 @@ export function HeroSection({ onFocusTerminal }: HeroSectionProps) {
       <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:py-28">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1.5 text-xs font-medium text-emerald-700 dark:text-emerald-300">
-              <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span>{PORTFOLIO_DATA.owner.availability}</span>
-            </div>
+            <ShinyPill durationSeconds={2}>
+              {PORTFOLIO_DATA.owner.availability}
+            </ShinyPill>
 
-            <p className="mt-6 font-mono text-sm font-semibold uppercase tracking-widest text-cyan-700 dark:text-cyan-300">
+            <p className="mt-6 font-mono text-sm font-semibold uppercase tracking-widest text-cyan-700 dark:text-emerald-300">
               {PORTFOLIO_DATA.owner.role}
             </p>
 
-            <h1 className="mt-3 text-4xl font-bold tracking-tight text-slate-950 dark:text-white dark:drop-shadow-[0_2px_18px_rgba(34,211,238,0.22)] sm:text-5xl lg:text-6xl">
-              Hi, I&apos;m{' '}
-              <span className="bg-gradient-to-r from-cyan-600 via-sky-500 to-emerald-500 dark:from-cyan-300 dark:via-sky-300 dark:to-emerald-300 bg-clip-text text-transparent">
-                {PORTFOLIO_DATA.owner.name}
-              </span>
-              .
+            <h1 className="mt-3 text-4xl font-bold tracking-[-0.035em] leading-[1.04] text-slate-950 dark:text-white sm:text-5xl lg:text-6xl">
+              <ShinyText
+                durationSeconds={3}
+                baseClassName="text-slate-950/90 dark:text-white/85"
+              >
+                Hi, I&apos;m {PORTFOLIO_DATA.owner.name}.
+              </ShinyText>
             </h1>
 
             <p className="mt-5 max-w-2xl text-base font-medium leading-relaxed text-slate-800 dark:text-slate-100 sm:text-lg">

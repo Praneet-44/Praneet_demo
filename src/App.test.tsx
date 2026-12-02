@@ -1,7 +1,8 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import App from './App';
+import { App } from './App';
 import { LetterGlitch } from './components/LetterGlitch';
+import { LightInMotionStage } from './components/ShinyText';
 
 describe('Praneet K Portfolio Website', () => {
   it('renders hero identity, Letter Glitch background, resume link, and all 5 projects', () => {
@@ -36,6 +37,19 @@ describe('Praneet K Portfolio Website', () => {
     expect(stage).toHaveAttribute('data-card-mode', 'true');
     expect(screen.getByText(/Kexsio \/\/ Letter Glitch/i)).toBeInTheDocument();
     expect(screen.getByText('card-mode')).toBeInTheDocument();
+  });
+
+  it('renders the Light in Motion continuous shiny typography stage', () => {
+    render(<LightInMotionStage />);
+
+    expect(screen.getByTestId('light-in-motion-stage')).toBeInTheDocument();
+    expect(screen.getByText('CONTINUOUS LUMINOUS TYPOGRAPHY')).toBeInTheDocument();
+    expect(screen.getAllByText('NEW MOTION DROP').length).toBe(2);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('LIGHT IN MOTION');
+    expect(screen.getByText('MICRO INTERACTION SERIES')).toBeInTheDocument();
+    expect(screen.getByText('LIGHT PASS 06')).toBeInTheDocument();
+    expect(screen.getByText('CONTINUOUS SHEEN')).toBeInTheDocument();
+    expect(screen.getByText('LOOP ACTIVE')).toBeInTheDocument();
   });
 
   it('filters projects by technology stack and opens case study modal', () => {

@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 import { useRevealOnScroll } from '../hooks/useRevealOnScroll';
+import { ShinyText } from './ShinyText';
 
 interface FormErrors {
   name?: string;
@@ -139,8 +140,8 @@ export function ContactSection() {
           <span className="font-mono text-xs font-semibold uppercase tracking-widest text-cyan-700 dark:text-cyan-300">
             06 // Get In Touch
           </span>
-          <h2 className="mt-2 text-3xl font-bold text-slate-950 dark:text-white dark:drop-shadow-[0_2px_14px_rgba(34,211,238,0.16)] sm:text-4xl">
-            Let&apos;s Build Together
+          <h2 className="mt-2 text-3xl font-bold tracking-[-0.03em] sm:text-4xl">
+            <ShinyText durationSeconds={3.3}>Let&apos;s Build Together</ShinyText>
           </h2>
           <p className="mt-2 max-w-xl text-sm text-slate-700 dark:text-slate-200">
             Open to internships, freelance web projects, and full-time full-stack developer roles.
