@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import {
   CheckCircle2,
   Code2,
@@ -9,6 +10,7 @@ import {
 } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 import { useRevealOnScroll } from '../hooks/useRevealOnScroll';
+import { CoverflowCarousel } from './CoverflowCarousel';
 import { ShinyText } from './ShinyText';
 
 const CATEGORY_ICONS: Record<string, LucideIcon> = {
@@ -19,7 +21,16 @@ const CATEGORY_ICONS: Record<string, LucideIcon> = {
   tools: Wrench,
 };
 
+const LAYER_ACCENTS: Record<string, string> = {
+  languages: 'from-emerald-500/20 via-cyan-500/10 to-transparent',
+  web: 'from-cyan-500/20 via-sky-500/10 to-transparent',
+  databases: 'from-sky-500/20 via-emerald-500/10 to-transparent',
+  testing: 'from-emerald-400/20 via-teal-500/10 to-transparent',
+  tools: 'from-cyan-400/20 via-emerald-500/10 to-transparent',
+};
+
 export function SkillsSection() {
+  const [activeIndex, setActiveIndex] = useState(0);
   const { ref, revealClass } = useRevealOnScroll<HTMLElement>();
 
   return (
@@ -39,50 +50,99 @@ export function SkillsSection() {
             </h2>
           </div>
           <p className="max-w-md text-sm text-slate-700 dark:text-slate-200">
-            Production-oriented technologies spanning frontend interfaces, API services, databases, testing, and cloud deployment.
+            Navigate each stack layer across frontend, backend, databases, testing, and deployment platforms.
           </p>
         </div>
 
-        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {PORTFOLIO_DATA.skillCategories.map((category) => {
-            const Icon = CATEGORY_ICONS[category.id] ?? Code2;
-            return (
-              <article
-                key={category.id}
-                className="group rounded-2xl border border-slate-200/90 dark:border-cyan-400/20 bg-white/88 dark:bg-[#090f1d]/76 backdrop-blur-md p-6 shadow-sm hover:border-cyan-500/50 transition-colors"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-500/10 text-cyan-600 dark:text-cyan-400">
-                    <Icon className="h-5 w-5" />
+        <div className="mt-10">
+          <CoverflowCarousel
+            items={PORTFOLIO_DATA.skillCategories}
+            activeIndex={activeIndex}
+            onChangeIndex={setActiveIndex}
+            getKey={(cat) => cat.id}
+            ariaLabel="Technical skills coverflow"
+            renderCenterCard={(category, index) => {
+              const Icon = CATEGORY_ICONS[category.id] ?? Code2;
+              const accent = LAYER_ACCENTS[category.id] ?? LAYER_ACCENTS.languages;
+              return (
+                <article className="relative flex h-[410px] sm:h-[430px] flex-col justify-between overflow-hidden rounded-3xl border border-slate-300/70 dark:border-white/15 bg-[#080c15]/95 p-6 sm:p-8 shadow-[0_24px_60px_rgba(0,0,0,0.45)] backdrop-blur-md">
+                  {/* Subtle Editorial Glow */}
+                  <div
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${accent}`}
+                  />
+                  <div aria-hidden="true" className="bg-tech-grid-fade pointer-events-none absolute inset-0 opacity-60" />
+
+                  <div className="relative z-10 flex items-center justify-between">
+                    <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-emerald-300/90">
+                      Layer {String(index + 1).padStart(2, '0')}
+                    </span>
+                    <div className="flex h-10 w-10 items-center justify-center rounded-2xl border border-white/15 bg-white/5 text-emerald-300">
+                      <Icon className="h-5 w-5" />
+                    </div>
                   </div>
-                  <h3 className="text-lg font-semibold text-slate-950 dark:text-white">
-                    {category.name}
-                  </h3>
+
+                  <div className="relative z-10 my-auto py-3">
+                    <h3 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                      {category.name}
+                    </h3>
+                    <p className="mt-2 text-xs leading-relaxed text-slate-300 sm:text-sm">
+                      {category.summary}
+                    </p>
+
+                    <ul className="mt-5 grid gap-2 sm:grid-cols-2">
+                      {category.items.map((item) => (
+                        <li
+                          key={item.name}
+                          className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.06] px-3 py-2 text-xs backdrop-blur-sm"
+                        >
+                          <span className="inline-flex items-center gap-2 font-medium text-white">
+                            <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-400" />
+                            <span>{item.name}</span>
+                          </span>
+                          <span className="font-mono text-[10px] uppercase tracking-wider text-emerald-300/85">
+                            {item.level}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="relative z-10 flex items-center justify-between border-t border-white/10 pt-3 font-mono text-[11px] text-slate-400">
+                    <span>{category.items.length} Technologies</span>
+                    <span>Use arrows or click side cards</span>
+                  </div>
+                </article>
+              );
+            }}
+            renderSideCard={(category, index) => {
+              const Icon = CATEGORY_ICONS[category.id] ?? Code2;
+              const accent = LAYER_ACCENTS[category.id] ?? LAYER_ACCENTS.languages;
+              return (
+                <div className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-[#080c15]/90 p-3.5">
+                  <div
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute inset-0 bg-gradient-to-b ${accent}`}
+                  />
+                  <div className="relative z-10 flex items-center justify-between">
+                    <span className="font-mono text-[10px] font-semibold text-white/75">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    <Icon className="h-4 w-4 text-emerald-300/85" />
+                  </div>
+
+                  <div className="relative z-10">
+                    <h3 className="text-xs font-semibold leading-snug text-white/90">
+                      {category.name}
+                    </h3>
+                    <p className="mt-1 font-mono text-[10px] text-slate-400">
+                      {category.items.length} tools
+                    </p>
+                  </div>
                 </div>
-
-                <p className="mt-3 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
-                  {category.summary}
-                </p>
-
-                <ul className="mt-4 space-y-2">
-                  {category.items.map((item) => (
-                    <li
-                      key={item.name}
-                      className="flex items-center justify-between rounded-xl border border-slate-100 dark:border-slate-800/80 bg-slate-50 dark:bg-slate-900/60 px-3 py-2 text-xs"
-                    >
-                      <span className="inline-flex items-center gap-2 font-medium text-slate-800 dark:text-slate-200">
-                        <CheckCircle2 className="h-3.5 w-3.5 text-cyan-600 dark:text-cyan-400 shrink-0" />
-                        {item.name}
-                      </span>
-                      <span className="font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                        {item.level}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            );
-          })}
+              );
+            }}
+          />
         </div>
       </div>
     </section>

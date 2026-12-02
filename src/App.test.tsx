@@ -59,6 +59,18 @@ describe('Praneet K Portfolio Website', () => {
     expect(screen.getByText('LOOP ACTIVE')).toBeInTheDocument();
   });
 
+  it('navigates skills and projects coverflow carousels with circular arrows', () => {
+    render(<App />);
+
+    expect(screen.getByText('Layer 01')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /next in technical skills coverflow/i }));
+    expect(screen.getByText('Layer 02')).toBeInTheDocument();
+
+    expect(screen.getByText('Project 01')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /next in projects coverflow/i }));
+    expect(screen.getByText('Project 02')).toBeInTheDocument();
+  });
+
   it('filters projects by technology stack and opens case study modal', () => {
     render(<App />);
 

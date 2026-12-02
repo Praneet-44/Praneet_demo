@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { ArrowUpRight, ExternalLink, Github, Layers } from 'lucide-react';
 import { PORTFOLIO_DATA, type ProjectItem } from '../data/portfolioData';
 import { useRevealOnScroll } from '../hooks/useRevealOnScroll';
+import { CoverflowCarousel } from './CoverflowCarousel';
 import { ProjectArtwork } from './ProjectArtwork';
 import { ShinyText } from './ShinyText';
 
@@ -23,6 +24,7 @@ const FILTER_OPTIONS = [
 
 export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
   const [activeFilter, setActiveFilter] = useState<string>('All');
+  const [activeIndex, setActiveIndex] = useState<number>(0);
   const { ref, revealClass } = useRevealOnScroll<HTMLElement>();
 
   const filteredProjects = useMemo(() => {
@@ -32,6 +34,11 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
       project.techStack.some((tech) => tech.toLowerCase().includes(needle))
     );
   }, [activeFilter]);
+
+  const handleFilterChange = (filter: string) => {
+    setActiveFilter(filter);
+    setActiveIndex(0);
+  };
 
   return (
     <section
@@ -49,7 +56,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
           </h2>
         </div>
         <p className="max-w-md text-sm text-slate-700 dark:text-slate-200">
-          Filter by technology or open any project for its problem statement, architecture, and source links—including the v1 archive for comparison.
+          Browse the coverflow carousel, filter by stack, or open any project for its problem statement and architecture.
         </p>
       </div>
 
@@ -65,12 +72,12 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
             <button
               key={filter}
               type="button"
-              onClick={() => setActiveFilter(filter)}
+              onClick={() => handleFilterChange(filter)}
               aria-pressed={isActive}
               className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-all ${
                 isActive
-                  ? 'bg-slate-900 dark:bg-cyan-400 text-white dark:text-slate-950 shadow-sm'
-                  : 'border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0e131f] text-slate-700 dark:text-slate-300 hover:border-cyan-500/50'
+                  ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-950 shadow-sm'
+                  : 'border border-slate-300 dark:border-white/15 bg-white/80 dark:bg-black/45 text-slate-700 dark:text-slate-300 hover:border-emerald-400/60 backdrop-blur-sm'
               }`}
             >
               {filter}
@@ -79,117 +86,139 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
         })}
       </div>
 
-      {/* Project Grid */}
-      <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {filteredProjects.map((project) => (
-          <article
-            key={project.id}
-            data-cursor="card"
-            data-cursor-label="VIEW"
-            className="group relative flex flex-col overflow-hidden rounded-2xl border border-slate-200/90 dark:border-cyan-400/20 bg-white/88 dark:bg-[#090f1d]/78 backdrop-blur-md shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-cyan-500/50 hover:shadow-xl hover:shadow-cyan-500/10"
-          >
-            {/* Preview Visual */}
-            <div className="relative aspect-[16/9] overflow-hidden border-b border-slate-200 dark:border-slate-800 bg-slate-900">
-              <ProjectArtwork type={project.previewType} />
+      {/* Horizontal Coverflow Carousel */}
+      {filteredProjects.length > 0 ? (
+        <div className="mt-10">
+          <CoverflowCarousel
+            items={filteredProjects}
+            activeIndex={activeIndex}
+            onChangeIndex={setActiveIndex}
+            getKey={(project) => project.id}
+            ariaLabel="Projects coverflow"
+            renderCenterCard={(project) => (
+              <article
+                data-cursor="card"
+                data-cursor-label="VIEW"
+                className="group relative flex h-[410px] sm:h-[430px] flex-col justify-between overflow-hidden rounded-3xl border border-slate-300/70 dark:border-white/15 bg-[#090d16] shadow-[0_24px_60px_rgba(0,0,0,0.45)]"
+              >
+                {/* Full-bleed Preview Artwork Backdrop */}
+                <div className="absolute inset-0">
+                  <ProjectArtwork type={project.previewType} />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#05070c] via-[#05070c]/82 to-[#05070c]/20" />
+                </div>
 
-              <div className="absolute left-3 top-3 flex items-center gap-2">
-                <span className="rounded-md bg-slate-950/80 px-2 py-0.5 font-mono text-[11px] font-semibold text-white backdrop-blur">
+                {/* Top Meta Row */}
+                <div className="relative z-10 flex items-center justify-between p-5 sm:p-6">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/55 px-3 py-1 font-mono text-[11px] font-medium text-white/90 backdrop-blur-md">
+                    <Layers className="h-3 w-3 text-emerald-400" />
+                    <span>
+                      {project.category} • {project.year}
+                    </span>
+                  </span>
+                  <span
+                    className={`rounded-full px-3 py-1 font-mono text-[11px] font-semibold backdrop-blur-md ${
+                      project.status === 'v1 Archive'
+                        ? 'border border-amber-400/35 bg-amber-500/20 text-amber-200'
+                        : 'border border-emerald-400/35 bg-emerald-500/20 text-emerald-200'
+                    }`}
+                  >
+                    {project.status}
+                  </span>
+                </div>
+
+                {/* Bottom Editorial Overlay */}
+                <div className="relative z-10 p-5 sm:p-7">
+                  <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-emerald-300/90">
+                    Project {project.number}
+                  </p>
+                  <h3 className="mt-1.5 text-2xl font-bold leading-tight tracking-tight text-white sm:text-3xl">
+                    {project.title}
+                  </h3>
+                  <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-slate-300 sm:text-sm">
+                    {project.tagline}
+                  </p>
+
+                  <div className="mt-4 flex flex-wrap gap-1.5">
+                    {project.techStack.slice(0, 5).map((tech) => (
+                      <span
+                        key={tech}
+                        className="rounded-md border border-white/15 bg-white/10 px-2 py-0.5 font-mono text-[11px] text-white/90 backdrop-blur-sm"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                    {project.techStack.length > 5 && (
+                      <span className="rounded-md border border-white/10 bg-white/5 px-2 py-0.5 font-mono text-[11px] text-slate-300">
+                        +{project.techStack.length - 5}
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
+                    <button
+                      type="button"
+                      onClick={() => onSelectProject(project)}
+                      className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-semibold text-slate-950 hover:bg-emerald-200 transition-colors"
+                    >
+                      <span>Read Case Study</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </button>
+
+                    <div className="flex items-center gap-2">
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`${project.title} on GitHub`}
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-black/50 text-white hover:border-emerald-400/60 hover:text-emerald-300"
+                      >
+                        <Github className="h-4 w-4" />
+                      </a>
+                      {project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          aria-label={`${project.title} live site`}
+                          className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-black/50 text-white hover:border-emerald-400/60 hover:text-emerald-300"
+                        >
+                          <ExternalLink className="h-4 w-4" />
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </article>
+            )}
+            renderSideCard={(project) => (
+              <div className="relative flex h-full w-full flex-col justify-between p-3.5">
+                <div className="absolute inset-0">
+                  <ProjectArtwork type={project.previewType} />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#05070c]/95 via-[#05070c]/55 to-[#05070c]/35" />
+                </div>
+
+                <span className="relative z-10 w-fit rounded-full bg-black/65 px-2 py-0.5 font-mono text-[10px] font-semibold text-white/85">
                   #{project.number}
                 </span>
-                <span
-                  className={`rounded-md px-2 py-0.5 font-mono text-[11px] font-semibold backdrop-blur ${
-                    project.status === 'v1 Archive'
-                      ? 'bg-amber-500/20 text-amber-200 border border-amber-400/30'
-                      : 'bg-cyan-500/20 text-cyan-200 border border-cyan-400/30'
-                  }`}
-                >
-                  {project.status}
-                </span>
-              </div>
 
-              {/* Hover quick preview overlay (IX-04) */}
-              <div className="pointer-events-none absolute inset-0 flex items-end bg-gradient-to-t from-slate-950/90 via-slate-950/35 to-transparent p-4 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
-                <p className="text-xs leading-relaxed text-slate-200">
-                  {project.tagline}
-                </p>
-              </div>
-            </div>
-
-            <div className="flex flex-1 flex-col p-5">
-              <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-                <span className="inline-flex items-center gap-1 font-mono">
-                  <Layers className="h-3.5 w-3.5 text-cyan-600 dark:text-cyan-400" />
-                  {project.category}
-                </span>
-                <span className="font-mono">{project.year}</span>
-              </div>
-
-              <h3 className="mt-2.5 text-lg font-bold text-slate-950 dark:text-white group-hover:text-cyan-600 dark:group-hover:text-cyan-300 transition-colors">
-                {project.title}
-              </h3>
-
-              <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300 line-clamp-3">
-                {project.description}
-              </p>
-
-              <div className="mt-4 flex flex-wrap gap-1.5">
-                {project.techStack.map((tech) => (
-                  <span
-                    key={tech}
-                    className="rounded-md border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-900 px-2 py-0.5 font-mono text-[11px] font-medium text-slate-700 dark:text-slate-300"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-
-              <div className="mt-auto pt-5 flex items-center justify-between border-t border-slate-100 dark:border-slate-800/80">
-                <button
-                  type="button"
-                  onClick={() => onSelectProject(project)}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-700 dark:text-cyan-400 hover:underline"
-                >
-                  <span>Read Case Study</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </button>
-
-                <div className="flex items-center gap-2">
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={`${project.title} on GitHub`}
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-cyan-500/50 hover:text-cyan-600 dark:hover:text-cyan-400"
-                  >
-                    <Github className="h-4 w-4" />
-                  </a>
-                  {project.liveUrl && (
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={`${project.title} live site`}
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-cyan-500/50 hover:text-cyan-600 dark:hover:text-cyan-400"
-                    >
-                      <ExternalLink className="h-4 w-4" />
-                    </a>
-                  )}
+                <div className="relative z-10">
+                  <h3 className="line-clamp-3 text-xs font-semibold leading-snug text-white/90">
+                    {project.title}
+                  </h3>
                 </div>
               </div>
-            </div>
-          </article>
-        ))}
-      </div>
-
-      {filteredProjects.length === 0 && (
+            )}
+          />
+        </div>
+      ) : (
         <div className="mt-8 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-8 text-center">
           <p className="text-sm text-slate-600 dark:text-slate-400">
             No projects matched &ldquo;{activeFilter}&rdquo;.
           </p>
           <button
             type="button"
-            onClick={() => setActiveFilter('All')}
-            className="mt-3 rounded-lg bg-slate-900 dark:bg-cyan-400 px-4 py-2 text-xs font-semibold text-white dark:text-slate-950"
+            onClick={() => handleFilterChange('All')}
+            className="mt-3 rounded-lg bg-slate-900 dark:bg-white px-4 py-2 text-xs font-semibold text-white dark:text-slate-950"
           >
             Reset Filter
           </button>
