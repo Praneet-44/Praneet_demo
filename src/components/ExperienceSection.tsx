@@ -9,14 +9,14 @@ export function ExperienceSection() {
     <section
       id="experience"
       ref={ref}
-      className={`border-y border-slate-200/80 dark:border-slate-800/80 bg-slate-100/55 dark:bg-[#090d16]/72 backdrop-blur-[1px] ${revealClass}`}
+      className={`border-y border-slate-200/60 dark:border-cyan-500/15 bg-transparent ${revealClass}`}
     >
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
         <div>
-          <span className="font-mono text-xs font-semibold uppercase tracking-widest text-cyan-600 dark:text-cyan-400">
+          <span className="font-mono text-xs font-semibold uppercase tracking-widest text-cyan-700 dark:text-cyan-300">
             04 // Experience, Research & Credentials
           </span>
-          <h2 className="mt-2 text-3xl font-bold text-slate-950 dark:text-white sm:text-4xl">
+          <h2 className="mt-2 text-3xl font-bold text-slate-950 dark:text-white dark:drop-shadow-[0_2px_14px_rgba(34,211,238,0.16)] sm:text-4xl">
             Internship, Publications & Certifications
           </h2>
         </div>
@@ -27,7 +27,7 @@ export function ExperienceSection() {
             {PORTFOLIO_DATA.experiences.map((exp) => (
               <article
                 key={exp.organization}
-                className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0e131f] p-6 shadow-sm"
+                className="rounded-2xl border border-slate-200/90 dark:border-cyan-400/20 bg-white/88 dark:bg-[#090f1d]/76 backdrop-blur-md p-6 shadow-sm"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-3">
@@ -71,7 +71,7 @@ export function ExperienceSection() {
             {PORTFOLIO_DATA.publications.map((pub) => (
               <article
                 key={pub.title}
-                className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0e131f] p-6 shadow-sm"
+                className="rounded-2xl border border-slate-200/90 dark:border-cyan-400/20 bg-white/88 dark:bg-[#090f1d]/76 backdrop-blur-md p-6 shadow-sm"
               >
                 <div className="flex items-center gap-3">
                   <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
@@ -107,7 +107,7 @@ export function ExperienceSection() {
 
           {/* Certifications & Achievements */}
           <div className="lg:col-span-5">
-            <article className="h-full rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0e131f] p-6 shadow-sm">
+            <article className="h-full rounded-2xl border border-slate-200/90 dark:border-cyan-400/20 bg-white/88 dark:bg-[#090f1d]/76 backdrop-blur-md p-6 shadow-sm">
               <div className="flex items-center gap-3">
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400">
                   <Award className="h-5 w-5" />

@@ -132,17 +132,17 @@ export function ContactSection() {
     <section
       id="contact"
       ref={ref}
-      className={`border-t border-slate-200/80 dark:border-slate-800/80 bg-slate-100/55 dark:bg-[#090d16]/72 backdrop-blur-[1px] ${revealClass}`}
+      className={`border-t border-slate-200/60 dark:border-cyan-500/15 bg-transparent ${revealClass}`}
     >
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
         <div>
-          <span className="font-mono text-xs font-semibold uppercase tracking-widest text-cyan-600 dark:text-cyan-400">
+          <span className="font-mono text-xs font-semibold uppercase tracking-widest text-cyan-700 dark:text-cyan-300">
             06 // Get In Touch
           </span>
-          <h2 className="mt-2 text-3xl font-bold text-slate-950 dark:text-white sm:text-4xl">
+          <h2 className="mt-2 text-3xl font-bold text-slate-950 dark:text-white dark:drop-shadow-[0_2px_14px_rgba(34,211,238,0.16)] sm:text-4xl">
             Let&apos;s Build Together
           </h2>
-          <p className="mt-2 max-w-xl text-sm text-slate-600 dark:text-slate-400">
+          <p className="mt-2 max-w-xl text-sm text-slate-700 dark:text-slate-200">
             Open to internships, freelance web projects, and full-time full-stack developer roles.
           </p>
         </div>
@@ -150,7 +150,7 @@ export function ContactSection() {
         <div className="mt-10 grid gap-8 lg:grid-cols-12">
           {/* Left column: Direct contact + Hire-Me Scope Configurator */}
           <div className="space-y-6 lg:col-span-5">
-            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0e131f] p-6 shadow-sm space-y-4">
+            <div className="rounded-2xl border border-slate-200/90 dark:border-cyan-400/20 bg-white/88 dark:bg-[#090f1d]/78 backdrop-blur-md p-6 shadow-sm space-y-4">
               <h3 className="text-lg font-bold text-slate-950 dark:text-white">
                 Direct Channels
               </h3>
@@ -204,7 +204,7 @@ export function ContactSection() {
             </div>
 
             {/* Quick Hire-Me Brief Configurator */}
-            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0e131f] p-6 shadow-sm">
+            <div className="rounded-2xl border border-slate-200/90 dark:border-cyan-400/20 bg-white/88 dark:bg-[#090f1d]/78 backdrop-blur-md p-6 shadow-sm">
               <div className="flex items-center gap-2">
                 <SlidersHorizontal className="h-4 w-4 text-cyan-600 dark:text-cyan-400" />
                 <h3 className="text-sm font-bold text-slate-950 dark:text-white">
@@ -276,7 +276,7 @@ export function ContactSection() {
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0e131f] p-6 shadow-sm sm:p-8"
+              className="rounded-2xl border border-slate-200/90 dark:border-cyan-400/20 bg-white/88 dark:bg-[#090f1d]/78 backdrop-blur-md p-6 shadow-sm sm:p-8"
             >
               <h3 className="text-lg font-bold text-slate-950 dark:text-white">
                 Send a Message

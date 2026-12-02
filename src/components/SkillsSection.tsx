@@ -25,19 +25,19 @@ export function SkillsSection() {
     <section
       id="skills"
       ref={ref}
-      className={`border-y border-slate-200/80 dark:border-slate-800/80 bg-slate-100/55 dark:bg-[#090d16]/72 backdrop-blur-[1px] ${revealClass}`}
+      className={`border-y border-slate-200/60 dark:border-cyan-500/15 bg-transparent ${revealClass}`}
     >
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <span className="font-mono text-xs font-semibold uppercase tracking-widest text-cyan-600 dark:text-cyan-400">
+            <span className="font-mono text-xs font-semibold uppercase tracking-widest text-cyan-700 dark:text-cyan-300">
               02 // Technical Arsenal
             </span>
-            <h2 className="mt-2 text-3xl font-bold text-slate-950 dark:text-white sm:text-4xl">
+            <h2 className="mt-2 text-3xl font-bold text-slate-950 dark:text-white dark:drop-shadow-[0_2px_14px_rgba(34,211,238,0.16)] sm:text-4xl">
               Skills Grouped by Layer
             </h2>
           </div>
-          <p className="max-w-md text-sm text-slate-600 dark:text-slate-400">
+          <p className="max-w-md text-sm text-slate-700 dark:text-slate-200">
             Production-oriented technologies spanning frontend interfaces, API services, databases, testing, and cloud deployment.
           </p>
         </div>
@@ -48,7 +48,7 @@ export function SkillsSection() {
             return (
               <article
                 key={category.id}
-                className="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0e131f] p-6 shadow-sm hover:border-cyan-500/40 transition-colors"
+                className="group rounded-2xl border border-slate-200/90 dark:border-cyan-400/20 bg-white/88 dark:bg-[#090f1d]/76 backdrop-blur-md p-6 shadow-sm hover:border-cyan-500/50 transition-colors"
               >
                 <div className="flex items-center gap-3">
                   <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-500/10 text-cyan-600 dark:text-cyan-400">

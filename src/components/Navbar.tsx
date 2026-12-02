@@ -44,7 +44,7 @@ export function Navbar({
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-200/80 dark:border-slate-800/80 bg-slate-50/85 dark:bg-[#07090f]/85 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-slate-200/70 dark:border-cyan-500/20 bg-slate-50/75 dark:bg-[#05080f]/68 backdrop-blur-md">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 rounded-lg bg-cyan-600 px-3 py-2 text-xs font-semibold text-white"

@@ -46,8 +46,8 @@ interface RgbColor {
 const DEFAULT_CHARACTERS =
   'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789$#@%&*+=<>[]{}/\\|~^';
 
-const DEFAULT_DARK_COLORS = ['#0F172A', '#1E293B', '#0E7490', '#22D3EE', '#10B981'];
-const DEFAULT_LIGHT_COLORS = ['#CBD5E1', '#94A3B8', '#0891B2', '#0284C7', '#059669'];
+const DEFAULT_DARK_COLORS = ['#1E293B', '#334155', '#0891B2', '#22D3EE', '#34D399'];
+const DEFAULT_LIGHT_COLORS = ['#94A3B8', '#64748B', '#0891B2', '#0284C7', '#10B981'];
 
 function parseHexToRgb(hex: string): RgbColor | null {
   const normalized = hex.replace('#', '').trim();
@@ -141,9 +141,9 @@ export function LetterGlitch({
 
     const pickAlpha = () => {
       if (variant === 'light') {
-        return 0.14 + Math.random() * 0.24;
+        return 0.2 + Math.random() * 0.26;
       }
-      return 0.18 + Math.random() * 0.54;
+      return 0.28 + Math.random() * 0.5;
     };
 
     const fontSize = isCard ? 14 : 15;
@@ -343,8 +343,8 @@ export function LetterGlitch({
           style={{
             background:
               variant === 'light'
-                ? 'radial-gradient(circle at 50% 45%, rgba(248,250,252,0.18) 25%, rgba(248,250,252,0.88) 100%)'
-                : 'radial-gradient(circle at 50% 45%, rgba(5,7,12,0.12) 22%, rgba(5,7,12,0.9) 100%)',
+                ? 'radial-gradient(circle at 50% 45%, rgba(248,250,252,0.08) 35%, rgba(248,250,252,0.68) 100%)'
+                : 'radial-gradient(circle at 50% 45%, rgba(5,7,12,0.06) 35%, rgba(5,7,12,0.62) 100%)',
           }}
         />
       )}

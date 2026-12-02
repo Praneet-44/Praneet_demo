@@ -297,17 +297,17 @@ export function TerminalSection({
     <section id="terminal" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <span className="font-mono text-xs font-semibold uppercase tracking-widest text-cyan-600 dark:text-cyan-400">
+          <span className="font-mono text-xs font-semibold uppercase tracking-widest text-cyan-700 dark:text-cyan-300">
             05 // Interactive CLI
           </span>
-          <h2 className="mt-2 text-3xl font-bold text-slate-950 dark:text-white sm:text-4xl">
+          <h2 className="mt-2 text-3xl font-bold text-slate-950 dark:text-white dark:drop-shadow-[0_2px_14px_rgba(34,211,238,0.16)] sm:text-4xl">
             Developer Terminal
           </h2>
         </div>
         <button
           type="button"
           onClick={onToggleVisible}
-          className="inline-flex w-fit items-center gap-1.5 rounded-lg border border-slate-300 dark:border-slate-700 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 hover:border-cyan-500/50"
+          className="inline-flex w-fit items-center gap-1.5 rounded-lg border border-slate-300 dark:border-cyan-400/25 bg-white/80 dark:bg-[#090f1d]/75 backdrop-blur-sm px-3 py-1.5 text-xs font-medium text-slate-800 dark:text-slate-200 hover:border-cyan-500/50"
         >
           <EyeOff className="h-3.5 w-3.5" />
           <span>{visible ? 'Hide Terminal' : 'Show Terminal'}</span>
@@ -315,7 +315,7 @@ export function TerminalSection({
       </div>
 
       {visible ? (
-        <div className="mt-8 overflow-hidden rounded-2xl border border-slate-300 dark:border-slate-800 bg-[#0b101b] text-slate-100 shadow-2xl">
+        <div className="mt-8 overflow-hidden rounded-2xl border border-slate-300 dark:border-cyan-400/25 bg-[#090f1d]/88 backdrop-blur-md text-slate-100 shadow-2xl">
           {/* Terminal Window Chrome */}
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 bg-[#0f1626] px-4 py-3">
             <div className="flex items-center gap-2">

@@ -13,21 +13,21 @@ export function AboutSection() {
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <span className="font-mono text-xs font-semibold uppercase tracking-widest text-cyan-600 dark:text-cyan-400">
+          <span className="font-mono text-xs font-semibold uppercase tracking-widest text-cyan-700 dark:text-cyan-300">
             01 // About Me
           </span>
-          <h2 className="mt-2 text-3xl font-bold text-slate-950 dark:text-white sm:text-4xl">
+          <h2 className="mt-2 text-3xl font-bold text-slate-950 dark:text-white dark:drop-shadow-[0_2px_14px_rgba(34,211,238,0.16)] sm:text-4xl">
             Engineering Mindset & Background
           </h2>
         </div>
-        <p className="max-w-md text-sm text-slate-600 dark:text-slate-400">
+        <p className="max-w-md text-sm text-slate-700 dark:text-slate-200">
           Combining full-stack execution with clear communication and a continuous focus on accessibility and security.
         </p>
       </div>
 
       <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {/* Objective */}
-        <article className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0e131f] p-6 shadow-sm">
+        <article className="rounded-2xl border border-slate-200/90 dark:border-cyan-400/20 bg-white/88 dark:bg-[#090f1d]/76 backdrop-blur-md p-6 shadow-sm">
           <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-500/10 text-cyan-600 dark:text-cyan-400">
             <UserCheck className="h-5 w-5" />
           </div>
@@ -40,7 +40,7 @@ export function AboutSection() {
         </article>
 
         {/* Languages & Soft Skills */}
-        <article className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0e131f] p-6 shadow-sm">
+        <article className="rounded-2xl border border-slate-200/90 dark:border-cyan-400/20 bg-white/88 dark:bg-[#090f1d]/76 backdrop-blur-md p-6 shadow-sm">
           <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
             <Languages className="h-5 w-5" />
           </div>
@@ -74,7 +74,7 @@ export function AboutSection() {
         </article>
 
         {/* Education */}
-        <article className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0e131f] p-6 shadow-sm md:col-span-2 lg:col-span-1">
+        <article className="rounded-2xl border border-slate-200/90 dark:border-cyan-400/20 bg-white/88 dark:bg-[#090f1d]/76 backdrop-blur-md p-6 shadow-sm md:col-span-2 lg:col-span-1">
           <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400">
             <GraduationCap className="h-5 w-5" />
           </div>

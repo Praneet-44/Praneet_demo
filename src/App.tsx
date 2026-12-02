@@ -55,8 +55,8 @@ export function App() {
           <LetterGlitch
             variant={theme}
             outerVignette
-            centerVignette
-            glitchSpeed={65}
+            centerVignette={false}
+            glitchSpeed={60}
             smooth
           />
         ) : (

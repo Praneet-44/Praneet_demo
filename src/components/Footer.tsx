@@ -3,8 +3,8 @@ import { PORTFOLIO_DATA } from '../data/portfolioData';
 
 export function Footer() {
   return (
-    <footer className="border-t border-slate-200 dark:border-slate-800 bg-slate-50/85 dark:bg-[#07090f]/82 backdrop-blur-sm">
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 py-8 text-xs text-slate-600 dark:text-slate-400 sm:flex-row sm:px-6">
+    <footer className="border-t border-slate-200/70 dark:border-cyan-500/20 bg-slate-50/75 dark:bg-[#05080f]/60 backdrop-blur-md">
+      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 py-8 text-xs text-slate-700 dark:text-slate-200 sm:flex-row sm:px-6">
         <p>
           &copy; {new Date().getFullYear()} {PORTFOLIO_DATA.owner.name}. Built with React, TypeScript &amp; Tailwind CSS.
         </p>

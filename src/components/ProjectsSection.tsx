@@ -40,14 +40,14 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
     >
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <span className="font-mono text-xs font-semibold uppercase tracking-widest text-cyan-600 dark:text-cyan-400">
+          <span className="font-mono text-xs font-semibold uppercase tracking-widest text-cyan-700 dark:text-cyan-300">
             03 // Selected Work
           </span>
-          <h2 className="mt-2 text-3xl font-bold text-slate-950 dark:text-white sm:text-4xl">
+          <h2 className="mt-2 text-3xl font-bold text-slate-950 dark:text-white dark:drop-shadow-[0_2px_14px_rgba(34,211,238,0.16)] sm:text-4xl">
             Projects & Case Studies
           </h2>
         </div>
-        <p className="max-w-md text-sm text-slate-600 dark:text-slate-400">
+        <p className="max-w-md text-sm text-slate-700 dark:text-slate-200">
           Filter by technology or open any project for its problem statement, architecture, and source links—including the v1 archive for comparison.
         </p>
       </div>
@@ -85,7 +85,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
             key={project.id}
             data-cursor="card"
             data-cursor-label="VIEW"
-            className="group relative flex flex-col overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0e131f] shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-cyan-500/50 hover:shadow-xl hover:shadow-cyan-500/5"
+            className="group relative flex flex-col overflow-hidden rounded-2xl border border-slate-200/90 dark:border-cyan-400/20 bg-white/88 dark:bg-[#090f1d]/78 backdrop-blur-md shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-cyan-500/50 hover:shadow-xl hover:shadow-cyan-500/10"
           >
             {/* Preview Visual */}
             <div className="relative aspect-[16/9] overflow-hidden border-b border-slate-200 dark:border-slate-800 bg-slate-900">

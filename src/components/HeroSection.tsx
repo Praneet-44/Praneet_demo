@@ -7,8 +7,8 @@ interface HeroSectionProps {
 
 export function HeroSection({ onFocusTerminal }: HeroSectionProps) {
   return (
-    <section id="top" className="relative overflow-hidden border-b border-slate-200/80 dark:border-slate-800/80">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-grid-pattern opacity-45" />
+    <section id="top" className="relative overflow-hidden border-b border-slate-200/70 dark:border-cyan-500/15">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-grid-pattern opacity-15" />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-28 right-0 h-96 w-96 rounded-full bg-cyan-500/15 blur-3xl dark:bg-cyan-400/15"
@@ -22,23 +22,23 @@ export function HeroSection({ onFocusTerminal }: HeroSectionProps) {
               <span>{PORTFOLIO_DATA.owner.availability}</span>
             </div>
 
-            <p className="mt-6 font-mono text-sm font-medium uppercase tracking-widest text-cyan-700 dark:text-cyan-400">
+            <p className="mt-6 font-mono text-sm font-semibold uppercase tracking-widest text-cyan-700 dark:text-cyan-300">
               {PORTFOLIO_DATA.owner.role}
             </p>
 
-            <h1 className="mt-3 text-4xl font-bold tracking-tight text-slate-950 dark:text-white sm:text-5xl lg:text-6xl">
+            <h1 className="mt-3 text-4xl font-bold tracking-tight text-slate-950 dark:text-white dark:drop-shadow-[0_2px_18px_rgba(34,211,238,0.22)] sm:text-5xl lg:text-6xl">
               Hi, I&apos;m{' '}
-              <span className="bg-gradient-to-r from-cyan-600 via-sky-500 to-emerald-500 dark:from-cyan-300 dark:via-sky-400 dark:to-emerald-400 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-cyan-600 via-sky-500 to-emerald-500 dark:from-cyan-300 dark:via-sky-300 dark:to-emerald-300 bg-clip-text text-transparent">
                 {PORTFOLIO_DATA.owner.name}
               </span>
               .
             </h1>
 
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-600 dark:text-slate-300 sm:text-lg">
+            <p className="mt-5 max-w-2xl text-base font-medium leading-relaxed text-slate-800 dark:text-slate-100 sm:text-lg">
               {PORTFOLIO_DATA.owner.headline}
             </p>
 
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-500 dark:text-slate-400 sm:text-base">
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-700 dark:text-slate-200 sm:text-base">
               {PORTFOLIO_DATA.owner.objective}
             </p>
 
@@ -94,7 +94,7 @@ export function HeroSection({ onFocusTerminal }: HeroSectionProps) {
 
           {/* Interactive Engineer Snapshot Card */}
           <div className="lg:col-span-5">
-            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-[#0e131f]/95 p-5 shadow-xl shadow-slate-900/5 dark:shadow-black/40">
+            <div className="rounded-2xl border border-slate-200/90 dark:border-cyan-400/25 bg-white/88 dark:bg-[#090f1d]/78 backdrop-blur-md p-5 shadow-xl shadow-slate-900/5 dark:shadow-black/50">
               <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3.5">
                 <div className="flex items-center gap-2">
                   <span className="h-2.5 w-2.5 rounded-full bg-rose-500/80" />
