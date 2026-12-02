@@ -122,7 +122,7 @@ export function Navbar({
         {/* Floating Spotlight Dock */}
         <nav
           aria-label="Primary navigation"
-          className="relative overflow-hidden rounded-[20px] border border-slate-300/45 dark:border-white/[0.12] bg-transparent shadow-[0_10px_32px_rgba(0,0,0,0.12)] dark:shadow-[0_14px_40px_rgba(0,0,0,0.45)] backdrop-blur-md"
+          className="relative overflow-hidden rounded-[20px] border border-slate-300/25 dark:border-white/[0.06] bg-white/10 dark:bg-[#05070c]/20 backdrop-blur-[1.5px]"
         >
           {/* Sliding Top Lamp + Downward Spotlight Cone */}
           <div
@@ -178,8 +178,8 @@ export function Navbar({
                   data-cursor-label={item.label.toUpperCase()}
                   className={`group relative flex h-12 w-[38px] items-center justify-center sm:h-14 sm:w-14 transition-colors duration-200 ${
                     isActive
-                      ? 'text-slate-950 dark:text-white'
-                      : 'text-slate-500 hover:text-slate-800 dark:text-zinc-500 dark:hover:text-zinc-200'
+                      ? 'text-slate-950 dark:text-white dark:drop-shadow-[0_0_8px_rgba(255,255,255,0.55)]'
+                      : 'text-slate-600 hover:text-slate-950 dark:text-slate-300/65 dark:hover:text-white'
                   }`}
                 >
                   <Icon className="h-[18px] w-[18px] sm:h-5 sm:w-5 stroke-[1.9]" />
@@ -197,8 +197,8 @@ export function Navbar({
               title="Menu & Settings"
               className={`relative flex h-12 w-[38px] items-center justify-center sm:h-14 sm:w-14 transition-colors duration-200 ${
                 settingsOpen
-                  ? 'text-slate-950 dark:text-white'
-                  : 'text-slate-500 hover:text-slate-800 dark:text-zinc-500 dark:hover:text-zinc-200'
+                  ? 'text-slate-950 dark:text-white dark:drop-shadow-[0_0_8px_rgba(255,255,255,0.55)]'
+                  : 'text-slate-600 hover:text-slate-950 dark:text-slate-300/65 dark:hover:text-white'
               }`}
             >
               <Settings
@@ -215,7 +215,7 @@ export function Navbar({
           <div
             role="menu"
             aria-label="Site controls and quick actions"
-            className="absolute right-0 mt-3 w-64 rounded-2xl border border-slate-200/60 dark:border-white/[0.12] bg-white/75 dark:bg-black/55 p-3 shadow-2xl backdrop-blur-xl"
+            className="absolute right-0 mt-3 w-64 rounded-2xl border border-slate-200/40 dark:border-white/[0.08] bg-white/55 dark:bg-[#05070c]/55 p-3 shadow-lg backdrop-blur-md"
           >
             <div className="border-b border-slate-200 dark:border-white/[0.08] px-2 pb-2.5">
               <p className="text-xs font-semibold text-slate-950 dark:text-white">
