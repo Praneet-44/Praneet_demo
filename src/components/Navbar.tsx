@@ -134,7 +134,7 @@ export function Navbar({
             }}
           >
             {/* Top light bar */}
-            <div className="mx-auto h-[3.5px] w-8 sm:w-10 rounded-b-full bg-slate-900 dark:bg-white shadow-[0_0_12px_rgba(15,23,42,0.4)] dark:shadow-[0_0_14px_rgba(255,255,255,0.9)]" />
+            <div className="mx-auto h-[3.5px] w-8 sm:w-10 rounded-b-full bg-emerald-500 dark:bg-green-300 shadow-[0_0_12px_rgba(16,185,129,0.55)] dark:shadow-[0_0_16px_rgba(134,239,172,0.95)]" />
 
             {/* Soft trapezoidal downward spotlight beam */}
             <div
@@ -142,7 +142,7 @@ export function Navbar({
               style={{
                 clipPath: 'polygon(22% 0%, 78% 0%, 100% 100%, 0% 100%)',
                 background:
-                  'linear-gradient(180deg, rgba(15,23,42,0.14) 0%, rgba(15,23,42,0.03) 72%, transparent 100%)',
+                  'linear-gradient(180deg, rgba(16,185,129,0.2) 0%, rgba(16,185,129,0.04) 72%, transparent 100%)',
               }}
             />
             <div
@@ -150,7 +150,7 @@ export function Navbar({
               style={{
                 clipPath: 'polygon(22% 0%, 78% 0%, 100% 100%, 0% 100%)',
                 background:
-                  'linear-gradient(180deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0.04) 70%, transparent 100%)',
+                  'linear-gradient(180deg, rgba(134,239,172,0.28) 0%, rgba(74,222,128,0.06) 70%, transparent 100%)',
               }}
             />
           </div>
@@ -178,8 +178,8 @@ export function Navbar({
                   data-cursor-label={item.label.toUpperCase()}
                   className={`group relative flex h-12 w-[38px] items-center justify-center sm:h-14 sm:w-14 transition-colors duration-200 ${
                     isActive
-                      ? 'text-slate-950 dark:text-white dark:drop-shadow-[0_0_8px_rgba(255,255,255,0.55)]'
-                      : 'text-slate-600 hover:text-slate-950 dark:text-slate-300/65 dark:hover:text-white'
+                      ? 'text-emerald-700 dark:text-green-200 dark:drop-shadow-[0_0_10px_rgba(134,239,172,0.7)]'
+                      : 'text-slate-600 hover:text-slate-950 dark:text-slate-300/65 dark:hover:text-green-100'
                   }`}
                 >
                   <Icon className="h-[18px] w-[18px] sm:h-5 sm:w-5 stroke-[1.9]" />
@@ -197,8 +197,8 @@ export function Navbar({
               title="Menu & Settings"
               className={`relative flex h-12 w-[38px] items-center justify-center sm:h-14 sm:w-14 transition-colors duration-200 ${
                 settingsOpen
-                  ? 'text-slate-950 dark:text-white dark:drop-shadow-[0_0_8px_rgba(255,255,255,0.55)]'
-                  : 'text-slate-600 hover:text-slate-950 dark:text-slate-300/65 dark:hover:text-white'
+                  ? 'text-emerald-700 dark:text-green-200 dark:drop-shadow-[0_0_10px_rgba(134,239,172,0.7)]'
+                  : 'text-slate-600 hover:text-slate-950 dark:text-slate-300/65 dark:hover:text-green-100'
               }`}
             >
               <Settings
