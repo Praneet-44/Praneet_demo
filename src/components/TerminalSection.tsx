@@ -15,6 +15,8 @@ interface TerminalSectionProps {
   onToggleTheme: () => void;
   cursorEnabled: boolean;
   onToggleCursor: () => void;
+  glitchBgEnabled: boolean;
+  onToggleGlitchBg: () => void;
   inputRef: React.RefObject<HTMLInputElement>;
 }
 
@@ -29,6 +31,7 @@ const AVAILABLE_COMMANDS = [
   'resume',
   'theme',
   'cursor',
+  'glitch',
   'whoami',
   'ls',
   'clear',
@@ -54,6 +57,8 @@ export function TerminalSection({
   onToggleTheme,
   cursorEnabled,
   onToggleCursor,
+  glitchBgEnabled,
+  onToggleGlitchBg,
   inputRef,
 }: TerminalSectionProps) {
   const [lines, setLines] = useState<TerminalLine[]>(INITIAL_LINES);
@@ -107,6 +112,7 @@ export function TerminalSection({
           { kind: 'output', text: '  resume        - Trigger PDF resume download' },
           { kind: 'output', text: '  theme         - Toggle light / dark theme' },
           { kind: 'output', text: '  cursor        - Toggle custom cursor effect' },
+          { kind: 'output', text: '  glitch        - Toggle Letter Glitch canvas background' },
           { kind: 'output', text: '  whoami | ls   - Quick environment info' },
           { kind: 'output', text: '  clear         - Clear terminal output' }
         );
@@ -217,6 +223,15 @@ export function TerminalSection({
         entries.push({
           kind: 'accent',
           text: `Custom cursor ${cursorEnabled ? 'disabled' : 'enabled'}.`,
+        });
+        break;
+
+      case 'glitch':
+      case 'bg':
+        onToggleGlitchBg();
+        entries.push({
+          kind: 'accent',
+          text: `Letter Glitch background ${glitchBgEnabled ? 'paused' : 'enabled'}.`,
         });
         break;
 

@@ -4,6 +4,7 @@ import {
   Menu,
   Moon,
   MousePointer2,
+  Sparkles,
   Sun,
   Terminal,
   X,
@@ -17,6 +18,8 @@ interface NavbarProps {
   onToggleCursor: () => void;
   terminalVisible: boolean;
   onToggleTerminal: () => void;
+  glitchBgEnabled: boolean;
+  onToggleGlitchBg: () => void;
 }
 
 const NAV_LINKS = [
@@ -35,6 +38,8 @@ export function Navbar({
   onToggleCursor,
   terminalVisible,
   onToggleTerminal,
+  glitchBgEnabled,
+  onToggleGlitchBg,
 }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -98,6 +103,22 @@ export function Navbar({
           >
             <MousePointer2 className="h-3.5 w-3.5" />
             <span className="hidden xl:inline">Cursor</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onToggleGlitchBg}
+            aria-pressed={glitchBgEnabled}
+            title={glitchBgEnabled ? 'Pause glitch background' : 'Enable glitch background'}
+            aria-label={glitchBgEnabled ? 'Pause glitch background' : 'Enable glitch background'}
+            className={`hidden sm:inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors ${
+              glitchBgEnabled
+                ? 'border-cyan-500/40 bg-cyan-500/10 text-cyan-700 dark:text-cyan-300'
+                : 'border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-200/60 dark:hover:bg-slate-800'
+            }`}
+          >
+            <Sparkles className="h-3.5 w-3.5" />
+            <span className="hidden xl:inline">Glitch</span>
           </button>
 
           <button
@@ -172,6 +193,14 @@ export function Navbar({
             >
               <MousePointer2 className="h-3.5 w-3.5" />
               Cursor: {cursorEnabled ? 'On' : 'Off'}
+            </button>
+            <button
+              type="button"
+              onClick={onToggleGlitchBg}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 dark:border-slate-700 px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-200"
+            >
+              <Sparkles className="h-3.5 w-3.5" />
+              Glitch: {glitchBgEnabled ? 'On' : 'Off'}
             </button>
             <button
               type="button"

@@ -132,7 +132,7 @@ export function ContactSection() {
     <section
       id="contact"
       ref={ref}
-      className={`border-t border-slate-200/80 dark:border-slate-800/80 bg-slate-100/50 dark:bg-[#090d16] ${revealClass}`}
+      className={`border-t border-slate-200/80 dark:border-slate-800/80 bg-slate-100/55 dark:bg-[#090d16]/72 backdrop-blur-[1px] ${revealClass}`}
     >
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
         <div>

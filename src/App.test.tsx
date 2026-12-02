@@ -1,11 +1,13 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import App from './App';
+import { LetterGlitch } from './components/LetterGlitch';
 
 describe('Praneet K Portfolio Website', () => {
-  it('renders hero identity, resume download link, and all 5 projects', () => {
+  it('renders hero identity, Letter Glitch background, resume link, and all 5 projects', () => {
     render(<App />);
 
+    expect(screen.getByTestId('letter-glitch-stage')).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Praneet K');
     expect(screen.getAllByRole('link', { name: /resume/i }).length).toBeGreaterThan(0);
 
@@ -14,6 +16,26 @@ describe('Praneet K Portfolio Website', () => {
     expect(screen.getByText('Crowd-Triggered Dynamic Bus Deployment System')).toBeInTheDocument();
     expect(screen.getByText('Interactive Wedding Invitation Website')).toBeInTheDocument();
     expect(screen.getByText('Portfolio Website (v1)')).toBeInTheDocument();
+  });
+
+  it('toggles Letter Glitch background from the navbar control', () => {
+    render(<App />);
+
+    expect(screen.getByTestId('letter-glitch-stage')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /pause glitch background/i }));
+    expect(screen.queryByTestId('letter-glitch-stage')).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /enable glitch background/i }));
+    expect(screen.getByTestId('letter-glitch-stage')).toBeInTheDocument();
+  });
+
+  it('supports lightweight ?card mode in LetterGlitch with restrained Kexsio stage chrome', () => {
+    render(<LetterGlitch cardMode showStageChrome />);
+
+    const stage = screen.getByTestId('letter-glitch-stage');
+    expect(stage).toHaveAttribute('data-card-mode', 'true');
+    expect(screen.getByText(/Kexsio \/\/ Letter Glitch/i)).toBeInTheDocument();
+    expect(screen.getByText('card-mode')).toBeInTheDocument();
   });
 
   it('filters projects by technology stack and opens case study modal', () => {
@@ -32,13 +54,17 @@ describe('Praneet K Portfolio Website', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
-  it('responds to interactive terminal commands including help, skills, clear, and unknown', () => {
+  it('responds to interactive terminal commands including help, glitch, clear, and unknown', () => {
     render(<App />);
 
     const input = screen.getByLabelText(/visitor@praneet:~\$/i);
     fireEvent.change(input, { target: { value: 'help' } });
     fireEvent.submit(input.closest('form')!);
     expect(screen.getByText(/Available commands:/i)).toBeInTheDocument();
+
+    fireEvent.change(input, { target: { value: 'glitch' } });
+    fireEvent.submit(input.closest('form')!);
+    expect(screen.getByText(/Letter Glitch background paused/i)).toBeInTheDocument();
 
     fireEvent.change(input, { target: { value: 'unknowncmd' } });
     fireEvent.submit(input.closest('form')!);

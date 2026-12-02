@@ -13,3 +13,16 @@ Object.defineProperty(window, 'matchMedia', {
     dispatchEvent: () => false,
   }),
 });
+
+Object.defineProperty(HTMLCanvasElement.prototype, 'getContext', {
+  writable: true,
+  value: () => ({
+    clearRect: () => {},
+    fillText: () => {},
+    setTransform: () => {},
+    font: '',
+    textBaseline: 'top',
+    globalAlpha: 1,
+    fillStyle: '',
+  }),
+});
