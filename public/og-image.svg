@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#07090F"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(950 140) rotate(135) scale(460)">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <rect x="64" y="64" width="1072" height="502" rx="28" stroke="#334155" stroke-width="2" fill="#0B1120" fill-opacity="0.72"/>
+  <circle cx="120" cy="128" r="8" fill="#10B981"/>
+  <text x="142" y="135" fill="#94A3B8" font-family="monospace" font-size="22">OPEN FOR INTERNSHIPS, FREELANCE &amp; FULL-TIME ROLES</text>
+  <text x="112" y="255" fill="#F8FAFC" font-family="sans-serif" font-size="78" font-weight="700">Praneet K</text>
+  <text x="112" y="330" fill="#22D3EE" font-family="sans-serif" font-size="42" font-weight="600">Full-Stack Developer</text>
+  <text x="112" y="405" fill="#CBD5E1" font-family="sans-serif" font-size="28">React • Next.js • Node.js • PostgreSQL • MongoDB • Supabase</text>
+  <rect x="112" y="460" width="290" height="54" rx="12" fill="#22D3EE"/>
+  <text x="148" y="495" fill="#07090F" font-family="monospace" font-size="22" font-weight="700">praneetpf@gmail.com</text>
+  <text x="860" y="495" fill="#64748B" font-family="monospace" font-size="22">github.com/Praneet-44</text>
+</svg>

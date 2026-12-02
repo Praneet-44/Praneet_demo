@@ -1,0 +1,153 @@
+# Functional Requirements Document (FRD): Personal Portfolio Website
+
+I've read your resume and written this FRD around it. I'm assuming "frd" means Functional Requirements Document. If you meant something else, such as front-end design, tell me and I'll adjust it.
+
+**Owner:** Praneet K
+**Version:** 1.0
+**Date:** December 2, 2026
+
+---
+
+## 1. Purpose
+
+Build a personal portfolio website that presents Praneet K as a full-stack developer and gives visitors an interactive experience beyond a standard resume page. The site should show technical skills, highlight completed projects, and make it easy to contact Praneet for internships, freelance work, or full-time roles.
+
+## 2. Goals
+
+- Make a strong first impression for recruiters and clients within the first 5 seconds.
+- Showcase the five projects from the resume with clear case studies.
+- Let visitors interact with the site through a custom cursor, a command-line interface, and a guestbook.
+- Be fast, responsive, accessible, and deployable on Netlify or Vercel at no cost.
+
+## 3. Target Users
+
+| User | Needs |
+|---|---|
+| Recruiters and HR | Quickly find the resume, skills, and contact details |
+| Hiring managers | See real projects, tech stacks, and code links |
+| Clients | Understand services and reach out |
+| Peers and other developers | Explore the interactive features and projects |
+
+## 4. Scope
+
+**In scope (v1):** Home, About, Skills, Projects, Certifications, Contact, and the interactive features listed below.
+
+**In scope (v2):** Guestbook, the "Which project are you?" quiz, and the Hire-Me configurator.
+
+**Out of scope:** User login, a blog or CMS, payments, and admin dashboards.
+
+## 5. Site Structure
+
+| Page or section | Content source (from resume) |
+|---|---|
+| Hero | Name, title ("Full-Stack Developer"), short intro from the Objective, cursor effect |
+| About | Objective, Languages (English, Tamil), Soft Skills, education |
+| Skills | Programming languages, web technologies, databases, testing, tools and platforms |
+| Projects | Five projects with tech stacks (see section 6) |
+| Experience and Achievements | Front-End Internship (Live Stream Technologies), certifications with scores, events |
+| Publications | Research paper on cybersecurity in digital transformation |
+| Contact | Email, phone, LinkedIn, GitHub, contact form |
+| Resume | Download button for the PDF |
+
+## 6. Projects to Display
+
+Each project needs a card on the Projects page and a detail view with a short description, tech stack, screenshots, and links to the live site and GitHub.
+
+1. **Student Attendance Management System.** React, Node.js, Express, Supabase.
+2. **E-commerce Website with Payment System.** React, Node.js, MongoDB, JWT, REST API.
+3. **Crowd-Triggered Dynamic Bus Deployment System.** React.js, Node.js, PostgreSQL, Leaflet.js, OpenStreetMap, Tailwind CSS, JWT.
+4. **Interactive Wedding Invitation Website.** Next.js, React.js, Tailwind CSS, JavaScript.
+5. **Portfolio Website (v1).** HTML, CSS, JavaScript. Shown as the previous version, so the upgrade is visible.
+
+## 7. Functional Requirements
+
+### 7.1 Core Pages
+
+| ID | Requirement | Priority |
+|---|---|---|
+| FR-01 | The home page shows name, title, and a one-line intro with a call-to-action button. | Must |
+| FR-02 | Navigation links to all sections and works on desktop and mobile. | Must |
+| FR-03 | The projects page shows all five projects as filterable cards (by tech stack). | Must |
+| FR-04 | Each project has a detail view with description, tech stack, and links. | Must |
+| FR-05 | The skills section groups technologies by category and shows the tools as icons. | Must |
+| FR-06 | The certifications section lists each certificate with its issuer and date. | Should |
+| FR-07 | A "Download Resume" button serves the current PDF. | Must |
+| FR-08 | The contact form sends a message and shows a success or error message. | Must |
+
+### 7.2 Interactive Features
+
+| ID | Requirement | Priority |
+|---|---|---|
+| IX-01 | A custom cursor changes shape and size over links, project cards, and buttons. | Must |
+| IX-02 | A terminal section accepts commands such as `help`, `about`, `projects`, `skills`, `contact`, and `clear`. Unknown commands return a friendly message. | Must |
+| IX-03 | Scroll-triggered animations reveal sections as the visitor scrolls. | Should |
+| IX-04 | Hovering a project card shows a short preview and tech stack tags. | Should |
+| IX-05 | A light and dark theme toggle that remembers the visitor's choice. | Should |
+| IX-06 | Guestbook: visitors leave a short message that is stored and shown to others. Messages are moderated before they appear. | Could (v2) |
+| IX-07 | "Which project are you?" quiz with a shareable result card. | Could (v2) |
+| IX-08 | Hire-Me configurator that estimates project scope and pre-fills a contact message. | Could (v2) |
+
+### 7.3 Contact and Admin
+
+| ID | Requirement | Priority |
+|---|---|---|
+| CT-01 | Contact form validates name, email, and message before submitting. | Must |
+| CT-02 | Submissions are delivered to praneetpf@gmail.com (via a form service such as Formspree or EmailJS). | Must |
+| CT-03 | Guestbook entries (v2) are approved by the owner before being shown. | Could |
+
+## 8. Non-Functional Requirements
+
+| Category | Requirement |
+|---|---|
+| Performance | Largest Contentful Paint under 2.5 seconds on a mid-range phone with a 4G connection. |
+| Responsiveness | Works on screens from 320px to 1920px wide. |
+| Accessibility | WCAG 2.1 AA contrast. Full keyboard navigation. The terminal and cursor effects can be turned off. |
+| Motion | Respects the `prefers-reduced-motion` setting. Disables the custom cursor on touch devices. |
+| SEO | Each page has a title, meta description, and Open Graph image. |
+| Browser support | Latest two versions of Chrome, Firefox, Safari, and Edge. |
+| Security | The contact form includes spam protection (honeypot or reCAPTCHA). No secrets are stored in the front-end code. |
+| Hosting | Free deployment on Netlify or Vercel, with a custom domain option. |
+
+## 9. Recommended Tech Stack
+
+| Layer | Choice | Reason |
+|---|---|---|
+| Framework | React with Vite, or Next.js | Matches your existing skills and the Wedding Invitation project. |
+| Styling | Tailwind CSS | Used in two of your projects already. |
+| Animation | GSAP with ScrollTrigger, or Framer Motion | Smooth scroll effects and cursor morphing. |
+| Backend (v2) | Supabase | Used in your Attendance System project. Handles the guestbook with real-time updates. |
+| Contact form | Formspree or EmailJS | Avoids building a backend for v1. |
+| Hosting | Vercel or Netlify | Matches your existing deployments. |
+
+## 10. Milestones
+
+| Phase | Deliverables | Estimate |
+|---|---|---|
+| Phase 1: Design | Wireframes, color palette, typography, and content checklist | 2 to 3 days |
+| Phase 2: Core build | Pages, project cards, skills, and contact form | 1 week |
+| Phase 3: Interactions | Custom cursor, terminal, scroll animations, theme toggle | 1 week |
+| Phase 4: Polish | Accessibility check, performance tuning, SEO, cross-browser testing | 3 to 4 days |
+| Phase 5: Launch | Deployment, custom domain, analytics | 1 day |
+| Phase 6 (v2) | Guestbook, quiz, configurator | Later, optional |
+
+## 11. Acceptance Criteria
+
+The website is ready to launch when:
+
+- All "Must" requirements pass testing on desktop and mobile.
+- The Lighthouse score is 90 or above for performance, accessibility, and SEO.
+- The contact form delivers a test message successfully.
+- The resume download works.
+- The terminal responds correctly to every listed command.
+- The site works with reduced motion turned on and with the cursor effect disabled.
+
+## 12. Open Questions
+
+1. Do you have screenshots or live links for each of the five projects?
+2. Do you want a specific color or brand style, or should I propose one?
+3. Should the Portfolio Website (v1) project be shown as "previous version" or removed?
+4. Do you want the guestbook in v1 or should it wait until v2?
+
+---
+
+If you'd like, I can turn this into a Word or PDF document, or start the build with a project structure and the Phase 1 wireframe. Just tell me which one.
