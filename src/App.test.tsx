@@ -19,14 +19,21 @@ describe('Praneet K Portfolio Website', () => {
     expect(screen.getByText('Portfolio Website (v1)')).toBeInTheDocument();
   });
 
-  it('toggles Letter Glitch background from the navbar control', () => {
+  it('toggles Letter Glitch background from the settings menu and updates active spotlight item', () => {
     render(<App />);
 
+    const projectsNav = screen.getByRole('link', { name: 'Projects' });
+    fireEvent.click(projectsNav);
+    expect(projectsNav).toHaveAttribute('aria-current', 'page');
+
     expect(screen.getByTestId('letter-glitch-stage')).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: /pause glitch background/i }));
+    fireEvent.click(screen.getByRole('button', { name: /open menu and settings/i }));
+    expect(screen.getByRole('menu', { name: /site controls/i })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('menuitem', { name: /pause glitch background/i }));
     expect(screen.queryByTestId('letter-glitch-stage')).not.toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: /enable glitch background/i }));
+    fireEvent.click(screen.getByRole('menuitem', { name: /enable glitch background/i }));
     expect(screen.getByTestId('letter-glitch-stage')).toBeInTheDocument();
   });
 
